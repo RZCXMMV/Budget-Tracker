@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Beauty shop manager</title>
+
+  <meta name="claude:search" content="A small business manager for a cosmetics and skincare shop. Record sales, stock, expenses and customer credit and see profit. Light and dark styles, English and Spanish.">
+
+  <!-- 1. Styles -->
+  <link rel="stylesheet" href="Styles.css">
+</head>
+
+<body>
+  <main>
+    <!-- Shop name + language + theme toggles -->
+    <header>
+      <input id="biz" aria-label="Shop name" autocomplete="organization">
+      <button id="lang" type="button" aria-label="Change language"></button>
+      <button id="theme" type="button"></button>
+    </header>
+
+    <!-- Tabs: Home / Sales / Products / Expenses / More -->
+    <nav id="nav"></nav>
+
+    <!-- The current screen is rendered here -->
+    <div id="view"></div>
+
+    <!-- Status line: "Saved.", "Not enough stock.", etc. -->
+    <p id="msg" role="status"></p>
+  </main>
+
+  <!-- 2. Logic (kept at the end of <body> so the elements above already exist) -->
+  <script src="App.js"></script>
+</body>
+</html>

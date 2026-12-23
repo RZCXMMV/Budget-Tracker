@@ -1,0 +1,207 @@
+/* ---------- 1. Colour tokens: light is the default ---------- */
+:root {
+  --bg:   #f8f3f5;
+  --card: #ffffff;
+  --ink:  #35202b;
+  --mute: #7d6570;
+  --line: #eadde3;
+  --acc:  #a8326b;
+  --on:   #ffffff;
+  --bad:  #b3362f;
+
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ---------- 2. Dark tokens: follow the system setting ... ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:   #1c1218;
+    --card: #291b23;
+    --ink:  #f6eaf0;
+    --mute: #bea5b1;
+    --line: #45313c;
+    --acc:  #f08dbd;
+    --on:   #2b0a1a;
+    --bad:  #ff9a90;
+    color-scheme: dark;
+  }
+}
+
+/* ---------- 3. ... or be forced by the ◐ button ---------- */
+:root[data-theme="dark"] {
+  --bg:   #1c1218;
+  --card: #291b23;
+  --ink:  #f6eaf0;
+  --mute: #bea5b1;
+  --line: #45313c;
+  --acc:  #f08dbd;
+  --on:   #2b0a1a;
+  --bad:  #ff9a90;
+  color-scheme: dark;
+}
+
+/* ---------- 4. Base / reset ---------- */
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.45 system-ui, sans-serif;
+}
+
+main {
+  max-width: 44rem;
+  margin: auto;
+  padding: 1rem;
+}
+
+/* ---------- 5. Header and layout rows ---------- */
+header,
+.row {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+}
+
+header input {
+  flex: 1;
+  font-size: 1.25rem;
+  font-weight: 700;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
+/* ---------- 6. Form controls ---------- */
+input,
+select,
+button,
+textarea {
+  font: inherit;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: .55rem;
+  min-width: 0;
+  width: 100%;
+}
+
+button {
+  cursor: pointer;
+  width: auto;
+  transition: .2s;
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+/* ---------- 7. Navigation tabs ---------- */
+nav {
+  display: flex;
+  gap: 4px;
+  margin: 1rem 0;
+  overflow-x: auto;
+}
+
+nav button {
+  flex: 1;
+}
+
+/* Active tab + primary (Save) button */
+[aria-pressed="true"],
+.main {
+  background: var(--acc);
+  color: var(--on);
+  border-color: var(--acc);
+}
+
+/* ---------- 8. Cards ---------- */
+section {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 1rem;
+  margin-bottom: .75rem;
+  animation: in .3s;
+}
+
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+h2 {
+  font-size: 1.05rem;
+  margin: 0 0 .6rem;
+}
+
+/* ---------- 9. Forms inside cards ---------- */
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .5rem;
+}
+
+label {
+  font-size: .85rem;
+  color: var(--mute);
+}
+
+form .main {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+/* ---------- 10. List rows (sales, products, expenses, alerts) ---------- */
+.row {
+  justify-content: space-between;
+  padding: .5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.row span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 11. Misc ---------- */
+.bad {
+  color: var(--bad);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .75rem;
+  margin-bottom: .75rem;
+}
+
+.stats section {
+  margin: 0;
+}
+
+.stats b {
+  display: block;
+  font-size: 1.4rem;
+  overflow-wrap: anywhere;
+}
